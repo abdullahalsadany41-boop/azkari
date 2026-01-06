@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>أذكاري اليومية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<h1>أذكاري اليومية</h1>
+
+<div class="buttons">
+    <button onclick="showAzkar('morning')">أذكار الصباح</button>
+    <button onclick="showAzkar('evening')">أذكار المساء</button>
+    <button onclick="showAzkar('sleep')">أذكار النوم</button>
+    <button onclick="showAzkar('wake')">أذكار الاستيقاظ</button>
+    <button onclick="randomZikr()">ذكر عشوائي</button>
+    <button onclick="openPrayer()">مواقيت الصلاة 🕌</button>
+    <button id="darkModeBtn" onclick="toggleDarkMode()">وضع ليلي 🌙</button>
+    <button onclick="toggleStats()">الإحصائيات 📊</button>
+</div>
+
+<p id="display">اضغط أي زر لعرض الأذكار</p>
+
+<div class="counter">
+    تسبيح: <span id="tasbeehCounter">0</span>
+    <button onclick="incrementTasbeeh()">+</button>
+</div>
+
+<div class="counter">
+    استغفار: <span id="istighfarCounter">0</span>
+    <button onclick="incrementIstighfar()">+</button>
+</div>
+
+<div id="statsPanel">
+    <h3>الإحصائيات <span id="closeStats" onclick="closeStats()">❌</span></h3>
+    <p>أذكار: <span id="readCount">0</span></p>
+    <p>تسبيح: <span id="tasbeehCount">0</span></p>
+    <p>استغفار: <span id="istighfarCount">0</span></p>
+
+    <select id="timeFilter" onchange="filterStats()">
+        <option value="today">اليوم</option>
+        <option value="month">الشهر</option>
+        <option value="year">السنة</option>
+    </select>
+
+    <div id="monthList"></div>
+    <div id="yearList"></div>
+</div>
+
+<div id="prayerScreen">
+    <div id="prayerHeader">
+        <button onclick="closePrayer()">⬅ رجوع</button>
+        <span id="locationName">جارٍ تحديد الموقع...</span>
+    </div>
+    <ul id="prayerTimes">
+        <li>الفجر: <span id="fajr">--:--</span></li>
+        <li>الشروق: <span id="sunrise">--:--</span></li>
+        <li>الظهر: <span id="dhuhr">--:--</span></li>
+        <li>العصر: <span id="asr">--:--</span></li>
+        <li>المغرب: <span id="maghrib">--:--</span></li>
+        <li>العشاء: <span id="isha">--:--</span></li>
+    </ul>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
